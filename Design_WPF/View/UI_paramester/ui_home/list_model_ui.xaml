@@ -1,0 +1,212 @@
+﻿<UserControl x:Class="Design_WPF.UI_paramester.ui_home.list_model_ui"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             mc:Ignorable="d"
+             d:DesignHeight="520"
+             d:DesignWidth="360">
+    <UserControl.Resources>
+
+        <SolidColorBrush x:Key="PanelBg" Color="#0A1020"/>
+        <SolidColorBrush x:Key="PanelBorder" Color="#1D2E57"/>
+        <SolidColorBrush x:Key="HeaderLine" Color="#16213F"/>
+        <SolidColorBrush x:Key="ItemHover" Color="#121C36"/>
+        <SolidColorBrush x:Key="ItemSelected" Color="#243B6B"/>
+        <SolidColorBrush x:Key="ItemSelectedBorder" Color="#3E6FD8"/>
+        <SolidColorBrush x:Key="TextMain" Color="#FFFFFF"/>
+        <SolidColorBrush x:Key="TickBg" Color="#4D7CFF"/>
+
+        <Style x:Key="IconButtonStyle" TargetType="Button">
+            <Setter Property="Width" Value="32"/>
+            <Setter Property="Height" Value="32"/>
+            <Setter Property="Margin" Value="6,0,0,0"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderBrush" Value="Transparent"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Root"
+                                Background="{TemplateBinding Background}"
+                                CornerRadius="10">
+                            <ContentPresenter HorizontalAlignment="Center"
+                                              VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Root" Property="Background" Value="#162544"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="Root" Property="Background" Value="#22345C"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="ModelListBoxItemStyle" TargetType="ListBoxItem">
+            <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+            <Setter Property="Padding" Value="0"/>
+            <Setter Property="Margin" Value="0,8,0,0"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ListBoxItem">
+                        <Grid>
+                            <Border x:Name="ItemBorder"
+                                    Background="Transparent"
+                                    BorderBrush="Transparent"
+                                    BorderThickness="1.3"
+                                    CornerRadius="14"
+                                    Padding="16,16">
+
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="36"/>
+                                    </Grid.ColumnDefinitions>
+
+                                    <TextBlock Text="{TemplateBinding Content}"
+                                               Foreground="{StaticResource TextMain}"
+                                               FontSize="17"
+                                               FontWeight="SemiBold"
+                                               VerticalAlignment="Center"/>
+
+                                    <Border x:Name="TickHolder"
+                                            Grid.Column="1"
+                                            Width="28"
+                                            Height="28"
+                                            CornerRadius="14"
+                                            Background="{StaticResource TickBg}"
+                                            HorizontalAlignment="Right"
+                                            VerticalAlignment="Center"
+                                            Visibility="Collapsed">
+                                        <Path Data="M 7 14 L 12 19 L 21 9"
+                                              Stroke="White"
+                                              StrokeThickness="2.4"
+                                              StrokeStartLineCap="Round"
+                                              StrokeEndLineCap="Round"
+                                              StrokeLineJoin="Round"/>
+                                    </Border>
+                                </Grid>
+                            </Border>
+
+                            <Border x:Name="BottomLine"
+                                    Height="1"
+                                    Margin="16,0,16,-1"
+                                    Background="#13203D"
+                                    VerticalAlignment="Bottom"/>
+                        </Grid>
+
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="ItemBorder" Property="Background" Value="{StaticResource ItemHover}"/>
+                            </Trigger>
+
+                            <Trigger Property="IsSelected" Value="True">
+                                <Setter TargetName="ItemBorder" Property="Background" Value="{StaticResource ItemSelected}"/>
+                                <Setter TargetName="ItemBorder" Property="BorderBrush" Value="{StaticResource ItemSelectedBorder}"/>
+                                <Setter TargetName="TickHolder" Property="Visibility" Value="Visible"/>
+                                <Setter TargetName="BottomLine" Property="Visibility" Value="Collapsed"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+    </UserControl.Resources>
+
+    <Grid Background="#050B1A">
+        <Border Width="340"
+                CornerRadius="18"
+                Background="{StaticResource PanelBg}"
+                BorderBrush="{StaticResource PanelBorder}"
+                BorderThickness="1.5">
+
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="68"/>
+                    <RowDefinition Height="1"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+                <!-- Header -->
+                <Grid Grid.Row="0" Margin="18,0,18,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <StackPanel Orientation="Horizontal"
+                                VerticalAlignment="Center">
+
+                        <!-- Icon -->
+                        <Path Width="24"
+                              Height="24"
+                              Margin="0,0,12,0"
+                              Stroke="#5E86FF"
+                              StrokeThickness="2"
+                              Fill="Transparent"
+                              Data="M3,7 L9,7 L11,5 L19,5 C20.1,5 21,5.9 21,7 L21,18 C21,19.1 20.1,20 19,20 L5,20 C3.9,20 3,19.1 3,18 Z"/>
+
+                        <TextBlock Text="MODEL LIST"
+                                   Foreground="{StaticResource TextMain}"
+                                   FontSize="17"
+                                   FontWeight="Bold"
+                                   VerticalAlignment="Center"/>
+                    </StackPanel>
+
+                    <!-- Refresh -->
+                    <Button Grid.Column="1"
+                            Style="{StaticResource IconButtonStyle}"
+                            ToolTip="Refresh">
+                        <Path Width="25"
+                              Height="20"
+                              Stroke="White"
+                              StrokeThickness="2"
+                              Fill="Transparent"
+                              Data="M15,3 A8,8 0 1 0 21,10 M21,3 L21,8 L16,8"/>
+                    </Button>
+
+                    <!-- Filter -->
+                    <Button Grid.Column="2"
+                            Style="{StaticResource IconButtonStyle}"
+                            ToolTip="Filter">
+                        <Path Width="25"
+                              Height="25"
+                              Stroke="White"
+                              StrokeThickness="2"
+                              Fill="Transparent"
+                              Data="M3,4 L21,4 L14,11 L14,19 L10,17 L10,11 Z"/>
+                    </Button>
+                </Grid>
+
+                <Border Grid.Row="1"
+                        Background="{StaticResource HeaderLine}"/>
+
+                <!-- Content -->
+                <Grid Grid.Row="2" Margin="12,14,12,12">
+                    <ListBox x:Name="ModelListBox"
+                             Background="Transparent"
+                             BorderThickness="0"
+                             ItemContainerStyle="{StaticResource ModelListBoxItemStyle}"
+                             SelectedIndex="1"
+                             ScrollViewer.VerticalScrollBarVisibility="Auto">
+
+                        <ListBoxItem>Oring</ListBoxItem>
+                        <ListBoxItem>SIM</ListBoxItem>
+                        <ListBoxItem>Model_A266</ListBoxItem>
+                        <ListBoxItem>S948</ListBoxItem>
+
+                    </ListBox>
+                </Grid>
+            </Grid>
+        </Border>
+    </Grid>
+</UserControl>

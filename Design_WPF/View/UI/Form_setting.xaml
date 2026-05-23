@@ -1,0 +1,815 @@
+﻿<dx:ThemedWindow
+    x:Class="Design_WPF.UI.Form_setting"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:dx="http://schemas.devexpress.com/winfx/2008/xaml/core"
+    xmlns:dxr="http://schemas.devexpress.com/winfx/2008/xaml/ribbon"
+    xmlns:dxb="http://schemas.devexpress.com/winfx/2008/xaml/bars"
+    xmlns:dxmvvm="http://schemas.devexpress.com/winfx/2008/xaml/mvvm"
+    xmlns:dxdo="http://schemas.devexpress.com/winfx/2008/xaml/docking"
+    xmlns:HalconDotNet="clr-namespace:HalconDotNet;assembly=halcondotnet" 
+    xmlns:dxg="http://schemas.devexpress.com/winfx/2008/xaml/grid"
+    xmlns:dxe="http://schemas.devexpress.com/winfx/2008/xaml/editors"
+    xmlns:local="clr-namespace:Design_WPF"
+    Title="Form_setting" Height="1000" Width="1500"
+    >
+    <!-- 👇 THÊM Ở ĐÂY -->
+    <Window.Resources>
+        <Style x:Key="ToolButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="#DDEBFF"/>
+            <Setter Property="Foreground" Value="Black"/>
+            <Setter Property="BorderBrush" Value="#8FB3E8"/>
+            <Setter Property="BorderThickness" Value="0,1,1,1"/>
+            <Setter Property="HorizontalContentAlignment" Value="Left"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="Padding" Value="8"/>
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding IsSelected}" Value="True">
+                    <Setter Property="Background" Value="#FFD966"/>
+                    <Setter Property="FontWeight" Value="Bold"/>
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+    </Window.Resources>
+    <Grid>
+        <dxdo:DockLayoutManager x:Name="dockManager"
+                    ClosingBehavior="HideToClosedPanelsCollection"
+                    ClosedPanelsBarVisibility="Auto">
+            <dxdo:LayoutGroup Orientation="Vertical" ShowCloseButton="False">
+                <!-- MIDDLE -->
+                <dxdo:LayoutGroup Orientation="Horizontal">
+                    <!-- LEFT -->
+                    <dxdo:LayoutPanel Caption="Toolbox" ItemWidth="220" ShowCloseButton="False">
+                        <Grid>
+                            <dxg:TreeViewControl x:Name="toolTreeView"
+                         ItemsSource="{Binding VisionTools}"
+                         ChildNodesPath="Children"
+                         TreeViewFieldName="Name"
+                         ImageFieldName="Icon"
+                         ShowNodeImages="True"
+                         AutoExpandAllNodes="True"
+                         ShowSearchPanel= "True"
+                         PreviewMouseMove="toolTreeView_PreviewMouseMove"/>
+                        </Grid>
+                    </dxdo:LayoutPanel>
+                    <dxdo:LayoutPanel Caption="Manage Tool" ItemWidth="300" ShowCloseButton="False">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="*"/>
+                                <RowDefinition Height="50"/>
+                            </Grid.RowDefinitions>
+                            <ScrollViewer VerticalScrollBarVisibility="Auto" Grid.Row="0">
+                                <ItemsControl ItemsSource="{Binding SelectedCamera.TurnSnaps}">
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate DataType="{x:Type local:TurnSnap}">
+                                            <Border Margin="10"
+                                            Padding="10"
+                                            BorderBrush="#999"
+                                            BorderThickness="1"
+                                            CornerRadius="6"
+                                            Background="Transparent"
+                                            MinHeight="220"
+                                            AllowDrop="True"
+                                            DragOver="TurnSnap_DragOver"
+                                            Drop="TurnSnap_Drop">
+                                                <DockPanel>
+                                                    <!-- Header -->
+                                                    <Border DockPanel.Dock="Top"
+                                                        Padding="0"
+                                                        CornerRadius="4"
+                                                        Margin="0,0,0,8">
+                                                        <Border.Style>
+                                                            <Style TargetType="Border">
+                                                                <Setter Property="Background" Value="#E8EEF9"/>
+                                                                <Style.Triggers>
+                                                                    <DataTrigger Binding="{Binding IsSelected}" Value="True">
+                                                                        <Setter Property="Background" Value="#FFD966"/>
+                                                                    </DataTrigger>
+                                                                </Style.Triggers>
+                                                            </Style>
+                                                        </Border.Style> 
+
+                                                        <Grid>
+                                                            <Grid.ColumnDefinitions>
+                                                                <ColumnDefinition Width="*"/>
+                                                                <ColumnDefinition Width="90"/>
+                                                            </Grid.ColumnDefinitions>
+                                                            <Button Grid.Column="0"
+                                                                Content="{Binding DisplayName}"
+                                                                Tag="{Binding}"
+                                                                Click="TurnSnapButton_Click"
+                                                                Background="Transparent"
+                                                                Foreground="#1F2937"
+                                                                BorderThickness="0"
+                                                                HorizontalContentAlignment="Left"
+                                                                VerticalContentAlignment="Center"
+                                                                Padding="8"
+                                                                FontSize="16">
+                                                                <Button.Style>
+                                                                    <Style TargetType="Button">
+                                                                        <Setter Property="FontWeight" Value="Normal"/>
+                                                                        <Style.Triggers>
+                                                                            <DataTrigger Binding="{Binding IsSelected}" Value="True">
+                                                                                <Setter Property="FontWeight" Value="Bold"/>
+                                                                            </DataTrigger>
+                                                                        </Style.Triggers>
+                                                                    </Style>
+                                                                </Button.Style>
+                                                            </Button>
+                                                            <dx:SimpleButton Grid.Column="1"
+                                                                Content="Delete"
+                                                                Tag="{Binding}"
+                                                                        Background="#DC2626"
+                                                                Click="DeleteTurnSnap_Click"
+                                                                Margin="3,0,0,0"
+                                                                Padding="3,2"
+                                                                Glyph="{dx:DXImage Images/Actions/Cancel_32x32.png}"/>
+                                                        </Grid>
+                                                    </Border>
+                                                    <!-- Tool list -->
+                                                    <ItemsControl ItemsSource="{Binding Tools}">
+                                                        <ItemsControl.ItemTemplate>
+                                                            <DataTemplate DataType="{x:Type local:ToolVision}">
+                                                                <Grid Margin="0,0,0,6">
+                                                                    <Grid.ContextMenu>
+                                                                        <ContextMenu>
+                                                                            <MenuItem Header="Add TurnSnap"
+                                                                                Click="AddTurnSnapFromTool_Click">
+                                                                                <MenuItem.Icon>
+                                                                                    <Image Source="{dx:DXImage Image=Add_16x16}"
+                                                                                   Width="16"
+                                                                                   Height="16"/>
+                                                                                </MenuItem.Icon>
+                                                                            </MenuItem>
+
+                                                                            <MenuItem Header="Delete Tool"
+                                                                              Click="DeleteTool_Click"
+                                                                              Background="#DC2626"
+                                                                              Foreground="White">
+                                                                                <MenuItem.Icon>
+                                                                                    <Image Source="{dx:DXImage Image=Delete_16x16}"
+                                                                                   Width="16"
+                                                                                   Height="16"/>
+                                                                                </MenuItem.Icon>
+                                                                            </MenuItem>
+                                                                        </ContextMenu>
+                                                                    </Grid.ContextMenu>
+
+                                                                    <Grid.ColumnDefinitions>
+                                                                        <ColumnDefinition Width="50"/>
+                                                                        <ColumnDefinition Width="*"/>
+                                                                        <ColumnDefinition Width="80"/>
+                                                                    </Grid.ColumnDefinitions>
+
+                                                                    <!-- Cột Index -->
+                                                                    <Border Grid.Column="0"
+                                                                        Padding="8"
+                                                                        Background="#4A90E2"
+                                                                        BorderBrush="#3A7BD5"
+                                                                        BorderThickness="1"
+                                                                        CornerRadius="4,0,0,4">
+                                                                        <TextBlock Text="{Binding Index}"
+                                                                           Foreground="White"
+                                                                           FontWeight="Bold"
+                                                                           HorizontalAlignment="Center"
+                                                                           VerticalAlignment="Center"/>
+                                                                    </Border>
+
+                                                                    <!-- Cột Name -->
+                                                                    <Border Grid.Column="1"
+                                                                        BorderBrush="#8FB3E8"
+                                                                        BorderThickness="0,1,1,1">
+                                                                        <Border.Style>
+                                                                            <Style TargetType="Border">
+                                                                                <Setter Property="Background" Value="#DDEBFF"/>
+                                                                                <Style.Triggers>
+                                                                                    <DataTrigger Binding="{Binding IsSelected}" Value="True">
+                                                                                        <Setter Property="Background" Value="#FFD966"/>
+                                                                                    </DataTrigger>
+                                                                                </Style.Triggers>
+                                                                            </Style>
+                                                                        </Border.Style>
+
+                                                                        <Button Content="{Binding Name}"
+                                                                            Tag="{Binding}"
+                                                                            Click="ToolButton_Click"
+                                                                            Background="Transparent"
+                                                                            Foreground="#1F2937"
+                                                                            BorderThickness="0"
+                                                                            HorizontalContentAlignment="Left"
+                                                                            VerticalContentAlignment="Center"
+                                                                            Padding="8"
+                                                                            Cursor="Hand">
+                                                                            <Button.Style>
+                                                                                <Style TargetType="Button">
+                                                                                    <Setter Property="Foreground" Value="#1F2937"/>
+                                                                                    <Setter Property="FontWeight" Value="Normal"/>
+                                                                                    <Setter Property="Background" Value="Transparent"/>
+                                                                                    <Style.Triggers>
+                                                                                        <Trigger Property="IsMouseOver" Value="True">
+                                                                                            <Setter Property="Foreground" Value="#111827"/>
+                                                                                        </Trigger>
+                                                                                        <DataTrigger Binding="{Binding IsSelected}" Value="True">
+                                                                                            <Setter Property="FontWeight" Value="Bold"/>
+                                                                                            <Setter Property="Foreground" Value="#111827"/>
+                                                                                        </DataTrigger>
+                                                                                    </Style.Triggers>
+                                                                                </Style>
+                                                                            </Button.Style>
+                                                                        </Button>
+                                                                    </Border>
+
+                                                                    <!-- Cột Delete -->
+                                                                    <Border Grid.Column="2"
+                                                                        Padding="1"
+                                                                        Background="#FFE5E5"
+                                                                        BorderBrush="#CC6666"
+                                                                        BorderThickness="0,1,1,1"
+                                                                        CornerRadius="0,4,4,0">
+                                                                        <dx:SimpleButton Content="Delete"
+                                                                             Tag="{Binding}"
+                                                                             Click="DeleteTool_Click"
+                                                                             Padding="0,2"
+                                                                             Margin="2"
+                                                                             Foreground="White"
+                                                                             Background="#DC2626"
+                                                                             BorderBrush="#DC2626"
+                                                                             Glyph="{dx:DXImage Images/Actions/Close_16x16.png}"/>
+                                                                    </Border>
+                                                                </Grid>
+                                                            </DataTemplate>
+                                                        </ItemsControl.ItemTemplate>
+                                                    </ItemsControl>
+                                                </DockPanel>
+                                            </Border>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                            </ScrollViewer>
+                            <dx:SimpleButton Grid.Row="1" 
+                                         Click="AddTurnSnapFromTool_Click"
+                                         Glyph="{dx:DXImage Images/Actions/Add_32x32.png}">
+                                <dx:SimpleButton.Content>
+                                    <TextBlock Text="Add TurnSnap" />
+                                </dx:SimpleButton.Content>
+                            </dx:SimpleButton>
+                        </Grid>                                                                        
+                    </dxdo:LayoutPanel>
+                    <dxdo:LayoutGroup Orientation="Vertical">
+                        <dxdo:LayoutGroup>
+                            <dxdo:LayoutPanel Caption="Parameter" ItemWidth="350" ShowCloseButton="False">
+                                <Grid>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="50"/>
+                                        <RowDefinition Height="*"/>
+                                    </Grid.RowDefinitions>
+                                    <ContentControl Grid.Row="1" Content="{Binding CurrentParameterView}"/>
+                                    <dx:SimpleButton Grid.Row="0" 
+                                     Click="AddTurnSnapFromTool_Click"
+                                     Glyph="{dx:DXImage Images/XAF/BO_Security_Permission_Action_32x32.png}">
+                                        <dx:SimpleButton.Content>
+                                            <TextBlock Text="Run All" />
+                                        </dx:SimpleButton.Content>
+                                    </dx:SimpleButton>
+                                </Grid>
+                            </dxdo:LayoutPanel>
+
+                            <dxdo:LayoutPanel Caption="Display setting" ShowCloseButton="False">
+                                <HalconDotNet:HSmartWindowControlWPF x:Name="Display_setting" 
+                         VerticalContentAlignment="Center" 
+                         HorizontalContentAlignment="Center" 
+                         RenderTransformOrigin="0.598,-0.438" 
+                         MinWidth="200" MinHeight="150" 
+                         Initialized="HalconSmartWindow_Initialized" 
+                         ScrollViewer.VerticalScrollBarVisibility="Disabled" 
+                         HMoveContent="False" 
+                         MouseMove="HalconSmartWindow_MouseMove" 
+                         MouseUp="HalconSmartWindow_MouseUp"
+                         MouseDown="HalconSmartWindow_MouseDown"/>
+                            </dxdo:LayoutPanel>
+                        </dxdo:LayoutGroup>
+                        <dxdo:TabbedGroup ItemHeight="200" >
+                            <dxdo:LayoutPanel ItemHeight="200" Caption="Output Result">
+                            </dxdo:LayoutPanel>
+                            <dxdo:LayoutPanel ItemHeight="200" Caption="Analysis">
+                            </dxdo:LayoutPanel>
+                        </dxdo:TabbedGroup>
+
+                    </dxdo:LayoutGroup>
+                    <dxdo:LayoutGroup Orientation="Vertical" ItemWidth="250" ShowCloseButton="False">
+                        <!-- RIGHT -->
+                        <dxdo:TabbedGroup>
+
+                            <dxdo:LayoutPanel Caption="Camera"
+                                          ItemWidth="250" 
+                                          ShowCloseButton="False">
+                                <Grid>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="50"/>
+                                        <RowDefinition Height="50"/>
+                                        <RowDefinition Height="50"/>
+                                        <RowDefinition Height="*"/>
+                                        <RowDefinition Height="50"/>
+                                        <RowDefinition Height="50"/>
+                                    </Grid.RowDefinitions>
+                                    <dxe:ComboBoxEdit Grid.Row="0"
+                                      ItemsSource="{Binding Cameras}"
+                                      SelectedItem="{Binding SelectedCamera}"
+                                      DisplayMember="DisplayName"/>
+                                    <dx:SimpleButton Grid.Row="1" 
+                                    Click="AddTurnSnapFromTool_Click"
+                                    Glyph="{dx:DXImage Images/Miscellaneous/Video_32x32.png}">
+                                        <dx:SimpleButton.Content>
+                                            <TextBlock Text="Snap" />
+                                        </dx:SimpleButton.Content>
+                                    </dx:SimpleButton>
+                                    <dx:SimpleButton Grid.Row="2" 
+                                    Click="Open_image"
+                                    Glyph="{dx:DXImage Images/Appearance/LoadTheme_32x32.png}">
+                                        <dx:SimpleButton.Content>
+                                            <TextBlock Text="Open Image" />
+                                        </dx:SimpleButton.Content>
+                                    </dx:SimpleButton>
+                                    <dx:SimpleButton Grid.Row="4" 
+                                    Click="AddTurnSnapFromTool_Click"
+                                    Glyph="{dx:DXImage Images/Data/ExportModelDifferences_32x32.png}">
+                                        <dx:SimpleButton.Content>
+                                            <TextBlock Text="Save Image" />
+                                        </dx:SimpleButton.Content>
+                                    </dx:SimpleButton>
+                                    <dx:SimpleButton Grid.Row="5" 
+                                        Click="AddTurnSnapFromTool_Click"
+                                        Glyph="{dx:DXImage Images/Setup/SavePageSetup_32x32.png}">
+                                        <dx:SimpleButton.Content>
+                                            <TextBlock Text="Save All Config" />
+                                        </dx:SimpleButton.Content>
+                                    </dx:SimpleButton>
+                                </Grid>
+                            </dxdo:LayoutPanel>
+
+                            <dxdo:LayoutPanel Caption="Log image" ItemWidth="250" ShowCloseButton="False">
+                                <Grid>
+                                </Grid>
+                            </dxdo:LayoutPanel>
+                        </dxdo:TabbedGroup>
+                        <dxdo:TabbedGroup>
+                            <dxdo:LayoutPanel Caption="Roi" ItemWidth="250" ShowCloseButton="False">
+                                <Grid>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="*"/>
+                                        <RowDefinition Height="50"/>
+                                        <RowDefinition Height="50"/>
+                                    </Grid.RowDefinitions>
+
+                                    <Grid Grid.Row="0">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="30"/>
+                                            <ColumnDefinition Width="*"/>
+                                        </Grid.ColumnDefinitions>
+
+                                        <dxb:BarManager CreateStandardLayout="True">
+                                            <dxb:BarManager.Items>
+                                                <dxb:BarButtonItem x:Name="rectangle_roi"
+                                       Content="Rectangle"
+                                       Tag="Rectangle"
+                                       ItemClick="RoiButton_ItemClick"
+                                       Glyph="{dx:DXImage Images/Miscellaneous/HighlightActiveElements_32x32.png}"/>
+                                                <dxb:BarButtonItem x:Name="rectangle2_roi"
+                                       Content="Rectangle2"
+                                       Tag="Rectangle2"
+                                       ItemClick="RoiButton_ItemClick"
+                                       Glyph="{dx:DXImage Images/Snap/ArrangeGroups_32x32.png}"/>
+                                                <dxb:BarButtonItem x:Name="circle_roi"
+                                       Content="Circle"
+                                       Tag="Circle"
+                                       ItemClick="RoiButton_ItemClick"
+                                       Glyph="{dx:DXImage Images/Chart/OtherCharts_32x32.png}"/>
+                                                <dxb:BarButtonItem x:Name="ellipse_roi"
+                                       Content="Ellipse"
+                                       Tag="Ellipse"
+                                       ItemClick="RoiButton_ItemClick"
+                                       Glyph="{dx:DXImage Images/Chart/Pie3D_32x32.png}"/>
+                                                <dxb:BarButtonItem x:Name="line_roi"
+                                       Content="Line"
+                                       Tag="Line"
+                                       ItemClick="RoiButton_ItemClick"
+                                       Glyph="{dx:DXImage Images/Toolbox Items/LineItem_32x32.png}"/>
+                                                <dxb:BarButtonItem x:Name="polygon_roi"
+                                       Content="Polygon"
+                                       Tag="Polygon"
+                                       ItemClick="RoiButton_ItemClick"
+                                       Glyph="{dx:DXImage Images/Chart/RadarWithMarkers_16x16.png}"/>
+                                                <dxb:BarButtonItem x:Name="freedraw_roi"
+                                       Content="FreeDraw"
+                                       Tag="FreeDraw"
+                                       ItemClick="RoiButton_ItemClick"
+                                       Glyph="{dx:DXImage Images/Chart/RadarWithMarkers_32x32.png}"/>
+                                            </dxb:BarManager.Items>
+
+                                            <dxb:BarManager.Bars>
+                                                <dxb:Bar Caption="Tools">
+                                                    <dxb:Bar.DockInfo>
+                                                        <dxb:BarDockInfo ContainerType="Left" />
+                                                    </dxb:Bar.DockInfo>
+                                                    <dxb:Bar.ItemLinks>
+                                                        <dxb:BarButtonItemLink BarItemName="rectangle_roi" />
+                                                        <dxb:BarButtonItemLink BarItemName="rectangle2_roi" />
+                                                        <dxb:BarButtonItemLink BarItemName="circle_roi" />
+                                                        <dxb:BarButtonItemLink BarItemName="ellipse_roi" />
+                                                        <dxb:BarButtonItemLink BarItemName="line_roi" />
+                                                        <dxb:BarButtonItemLink BarItemName="polygon_roi" />
+                                                        <dxb:BarButtonItemLink BarItemName="freedraw_roi" />
+                                                    </dxb:Bar.ItemLinks>
+                                                </dxb:Bar>
+                                            </dxb:BarManager.Bars>
+                                        </dxb:BarManager>
+
+                                        <Grid Grid.Column="1">
+                                            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                                                <ItemsControl ItemsSource="{Binding SelectedTool.RoiItems}">
+                                                    <ItemsControl.ItemTemplate>
+                                                        <DataTemplate>
+                                                            <Grid Margin="0,0,0,6">
+                                                                <Grid.ColumnDefinitions>
+                                                                    <ColumnDefinition Width="*"/>
+                                                                    <ColumnDefinition Width="70"/>
+                                                                    <ColumnDefinition Width="70"/>
+                                                                </Grid.ColumnDefinitions>
+
+                                                                <Button Grid.Column="0"
+                                            Content="{Binding DisplayName}"
+                                            Tag="{Binding}"
+                                            Click="RoiItem_Click"
+                                            BorderBrush="#8FB3E8"
+                                            BorderThickness="1"
+                                            Padding="8"
+                                            HorizontalContentAlignment="Left"
+                                            VerticalContentAlignment="Center">
+                                                                    <Button.Style>
+                                                                        <Style TargetType="Button">
+                                                                            <Setter Property="Background" Value="#DDEBFF"/>
+                                                                            <Setter Property="Foreground" Value="Black"/>
+                                                                            <Setter Property="FontWeight" Value="Normal"/>
+                                                                            <Style.Triggers>
+                                                                                <DataTrigger Binding="{Binding IsSelected}" Value="True">
+                                                                                    <Setter Property="Background" Value="#FFD966"/>
+                                                                                    <Setter Property="Foreground" Value="Black"/>
+                                                                                    <Setter Property="FontWeight" Value="Bold"/>
+                                                                                </DataTrigger>
+                                                                            </Style.Triggers>
+                                                                        </Style>
+                                                                    </Button.Style>
+                                                                </Button>
+
+                                                                <dx:SimpleButton Grid.Column="1"
+                                                     Content="Edit"
+                                                     Tag="{Binding}"
+                                                     Click="EditRoi_Click"
+                                                     Margin="4,0,0,0"
+                                                     Glyph="{dx:DXImage Images/Edit/Edit_16x16.png}"/>
+
+                                                                <dx:SimpleButton Grid.Column="2"
+                                                     Content="Delete"
+                                                     Tag="{Binding}"
+                                                     Click="DeleteRoi_Click"
+                                                     Margin="4,0,0,0"
+                                                     Background="#DC2626"
+                                                     Foreground="White"
+                                                     Glyph="{dx:DXImage Images/Actions/Delete_16x16.png}"/>
+                                                            </Grid>
+                                                        </DataTemplate>
+                                                    </ItemsControl.ItemTemplate>
+                                                </ItemsControl>
+                                            </ScrollViewer>
+                                        </Grid>
+                                    </Grid>
+
+                                    <dx:SimpleButton Grid.Row="1"
+                         Click="SelectRoi_Click"
+                         Glyph="{dx:DXImage Images/RichEdit/TableProperties_32x32.png}">
+                                        <dx:SimpleButton.Content>
+                                            <TextBlock Text="UPDATE ROI" />
+                                        </dx:SimpleButton.Content>
+                                    </dx:SimpleButton>
+
+                                    <dx:SimpleButton Grid.Row="2"
+                         Click="AddRoi_Click"
+                         Glyph="{dx:DXImage Images/Conditional Formatting/GreenYellow_32x32.png}">
+                                        <dx:SimpleButton.Content>
+                                            <TextBlock Text="ADD ROI" />
+                                        </dx:SimpleButton.Content>
+                                    </dx:SimpleButton>
+                                </Grid>
+                            </dxdo:LayoutPanel>
+
+                            <dxdo:LayoutPanel Caption="Limit roi" ItemWidth="250" ShowCloseButton="False">
+                                <Grid>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="*"/>
+                                        <RowDefinition Height="50"/>
+                                        <RowDefinition Height="50"/>
+                                    </Grid.RowDefinitions>
+
+                                    <Grid Grid.Row="0">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="30"/>
+                                            <ColumnDefinition Width="*"/>
+                                        </Grid.ColumnDefinitions>
+
+                                        <dxb:BarManager CreateStandardLayout="True">
+                                            <dxb:BarManager.Items>
+                                                <dxb:BarButtonItem x:Name="rectangle_roi_limit"
+                                       Content="Rectangle"
+                                       Tag="Rectangle"
+                                       ItemClick="RoiButton_ItemClick"
+                                       Glyph="{dx:DXImage Images/Miscellaneous/HighlightActiveElements_32x32.png}"/>
+                                                <dxb:BarButtonItem x:Name="rectangle2_roi_limit"
+                                       Content="Rectangle2"
+                                       Tag="Rectangle2"
+                                       ItemClick="RoiButton_ItemClick"
+                                       Glyph="{dx:DXImage Images/Snap/ArrangeGroups_32x32.png}"/>
+                                                <dxb:BarButtonItem x:Name="circle_roi_limit"
+                                       Content="Circle"
+                                       Tag="Circle"
+                                       ItemClick="RoiButton_ItemClick"
+                                       Glyph="{dx:DXImage Images/Chart/OtherCharts_32x32.png}"/>
+                                                <dxb:BarButtonItem x:Name="ellipse_roi_limit"
+                                       Content="Ellipse"
+                                       Tag="Ellipse"
+                                       ItemClick="RoiButton_ItemClick"
+                                       Glyph="{dx:DXImage Images/Chart/Pie3D_32x32.png}"/>
+                                                <dxb:BarButtonItem x:Name="line_roi_limit"
+                                       Content="Line"
+                                       Tag="Line"
+                                       ItemClick="RoiButton_ItemClick"
+                                       Glyph="{dx:DXImage Images/Toolbox Items/LineItem_32x32.png}"/>
+                                                <dxb:BarButtonItem x:Name="polygon_roi_limit"
+                                       Content="Polygon"
+                                       Tag="Polygon"
+                                       ItemClick="RoiButton_ItemClick"
+                                       Glyph="{dx:DXImage Images/Chart/RadarWithMarkers_16x16.png}"/>
+                                                <dxb:BarButtonItem x:Name="freedraw_roi_limit"
+                                       Content="FreeDraw"
+                                       Tag="FreeDraw"
+                                       ItemClick="RoiButton_ItemClick"
+                                       Glyph="{dx:DXImage Images/Chart/RadarWithMarkers_32x32.png}"/>
+                                            </dxb:BarManager.Items>
+
+                                            <dxb:BarManager.Bars>
+                                                <dxb:Bar Caption="Tools">
+                                                    <dxb:Bar.DockInfo>
+                                                        <dxb:BarDockInfo ContainerType="Left" />
+                                                    </dxb:Bar.DockInfo>
+                                                    <dxb:Bar.ItemLinks>
+                                                        <dxb:BarButtonItemLink BarItemName="rectangle_roi_limit" />
+                                                        <dxb:BarButtonItemLink BarItemName="rectangle2_roi_limit" />
+                                                        <dxb:BarButtonItemLink BarItemName="circle_roi_limit" />
+                                                        <dxb:BarButtonItemLink BarItemName="ellipse_roi_limit" />
+                                                        <dxb:BarButtonItemLink BarItemName="line_roi_limit" />
+                                                        <dxb:BarButtonItemLink BarItemName="polygon_roi_limit" />
+                                                        <dxb:BarButtonItemLink BarItemName="freedraw_roi_limit" />
+                                                    </dxb:Bar.ItemLinks>
+                                                </dxb:Bar>
+                                            </dxb:BarManager.Bars>
+                                        </dxb:BarManager>
+
+                                        <Grid Grid.Column="1">
+                                            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                                                <ItemsControl ItemsSource="{Binding SelectedTool.LimitRoiItems}">
+                                                    <ItemsControl.ItemTemplate>
+                                                        <DataTemplate>
+                                                            <Grid Margin="0,0,0,6">
+                                                                <Grid.ColumnDefinitions>
+                                                                    <ColumnDefinition Width="*"/>
+                                                                    <ColumnDefinition Width="70"/>
+                                                                    <ColumnDefinition Width="70"/>
+                                                                </Grid.ColumnDefinitions>
+
+                                                                <Button Grid.Column="0"
+                                            Content="{Binding DisplayName}"
+                                            Tag="{Binding}"
+                                            Click="LimitRoiItem_Click"
+                                            BorderBrush="#8FB3E8"
+                                            BorderThickness="1"
+                                            Padding="8"
+                                            HorizontalContentAlignment="Left"
+                                            VerticalContentAlignment="Center">
+                                                                    <Button.Style>
+                                                                        <Style TargetType="Button">
+                                                                            <Setter Property="Background" Value="#DDEBFF"/>
+                                                                            <Setter Property="Foreground" Value="Black"/>
+                                                                            <Setter Property="FontWeight" Value="Normal"/>
+                                                                            <Style.Triggers>
+                                                                                <DataTrigger Binding="{Binding IsSelected}" Value="True">
+                                                                                    <Setter Property="Background" Value="#FFD966"/>
+                                                                                    <Setter Property="Foreground" Value="Black"/>
+                                                                                    <Setter Property="FontWeight" Value="Bold"/>
+                                                                                </DataTrigger>
+                                                                            </Style.Triggers>
+                                                                        </Style>
+                                                                    </Button.Style>
+                                                                </Button>
+
+                                                                <dx:SimpleButton Grid.Column="1"
+                                                     Content="Edit"
+                                                     Tag="{Binding}"
+                                                     Click="EditRoi_Click"
+                                                     Margin="4,0,0,0"
+                                                     Glyph="{dx:DXImage Images/Edit/Edit_16x16.png}"/>
+
+                                                                <dx:SimpleButton Grid.Column="2"
+                                                     Content="Delete"
+                                                     Tag="{Binding}"
+                                                     Click="DeleteRoi_Click"
+                                                     Margin="4,0,0,0"
+                                                     Background="#DC2626"
+                                                     Foreground="White"
+                                                     Glyph="{dx:DXImage Images/Actions/Delete_16x16.png}"/>
+                                                            </Grid>
+                                                        </DataTemplate>
+                                                    </ItemsControl.ItemTemplate>
+                                                </ItemsControl>
+                                            </ScrollViewer>
+                                        </Grid>
+                                    </Grid>
+
+                                    <dx:SimpleButton Grid.Row="1"
+                         Click="SelectLimitRoi_Click"
+                         Glyph="{dx:DXImage Images/RichEdit/TableProperties_32x32.png}">
+                                        <dx:SimpleButton.Content>
+                                            <TextBlock Text="UPDATE ROI" />
+                                        </dx:SimpleButton.Content>
+                                    </dx:SimpleButton>
+
+                                    <dx:SimpleButton Grid.Row="2"
+                         Click="AddLimitRoi_Click"
+                         Glyph="{dx:DXImage Images/Conditional Formatting/GreenYellow_32x32.png}">
+                                        <dx:SimpleButton.Content>
+                                            <TextBlock Text="ADD ROI" />
+                                        </dx:SimpleButton.Content>
+                                    </dx:SimpleButton>
+                                </Grid>
+                            </dxdo:LayoutPanel>
+
+                            <dxdo:LayoutPanel Caption="Mask roi" ItemWidth="250" ShowCloseButton="False">
+                                <Grid>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="*"/>
+                                        <RowDefinition Height="50"/>
+                                        <RowDefinition Height="50"/>
+                                    </Grid.RowDefinitions>
+
+                                    <Grid Grid.Row="0">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="30"/>
+                                            <ColumnDefinition Width="*"/>
+                                        </Grid.ColumnDefinitions>
+
+                                        <dxb:BarManager CreateStandardLayout="True">
+                                            <dxb:BarManager.Items>
+                                                <dxb:BarButtonItem x:Name="rectangle_mask_roi"
+                                       Content="Rectangle"
+                                       Tag="Rectangle"
+                                       ItemClick="RoiButton_ItemClick"
+                                       Glyph="{dx:DXImage Images/Miscellaneous/HighlightActiveElements_32x32.png}"/>
+
+                                                <dxb:BarButtonItem x:Name="rectangle2_mask_roi"
+                                       Content="Rectangle2"
+                                       Tag="Rectangle2"
+                                       ItemClick="RoiButton_ItemClick"
+                                       Glyph="{dx:DXImage Images/Snap/ArrangeGroups_32x32.png}"/>
+
+                                                <dxb:BarButtonItem x:Name="circle_mask_roi"
+                                       Content="Circle"
+                                       Tag="Circle"
+                                       ItemClick="RoiButton_ItemClick"
+                                       Glyph="{dx:DXImage Images/Chart/OtherCharts_32x32.png}"/>
+
+                                                <dxb:BarButtonItem x:Name="ellipse_mask_roi"
+                                       Content="Ellipse"
+                                       Tag="Ellipse"
+                                       ItemClick="RoiButton_ItemClick"
+                                       Glyph="{dx:DXImage Images/Chart/Pie3D_32x32.png}"/>
+
+                                                <dxb:BarButtonItem x:Name="line_mask_roi"
+                                       Content="Line"
+                                       Tag="Line"
+                                       ItemClick="RoiButton_ItemClick"
+                                       Glyph="{dx:DXImage Images/Toolbox Items/LineItem_32x32.png}"/>
+
+                                                <dxb:BarButtonItem x:Name="polygon_mask_roi"
+                                       Content="Polygon"
+                                       Tag="Polygon"
+                                       ItemClick="RoiButton_ItemClick"
+                                       Glyph="{dx:DXImage Images/Chart/RadarWithMarkers_16x16.png}"/>
+
+                                                <dxb:BarButtonItem x:Name="freedraw_mask_roi"
+                                       Content="FreeDraw"
+                                       Tag="FreeDraw"
+                                       ItemClick="RoiButton_ItemClick"
+                                       Glyph="{dx:DXImage Images/Chart/RadarWithMarkers_32x32.png}"/>
+                                            </dxb:BarManager.Items>
+
+                                            <dxb:BarManager.Bars>
+                                                <dxb:Bar Caption="Tools">
+                                                    <dxb:Bar.DockInfo>
+                                                        <dxb:BarDockInfo ContainerType="Left" />
+                                                    </dxb:Bar.DockInfo>
+                                                    <dxb:Bar.ItemLinks>
+                                                        <dxb:BarButtonItemLink BarItemName="rectangle_mask_roi" />
+                                                        <dxb:BarButtonItemLink BarItemName="rectangle2_mask_roi" />
+                                                        <dxb:BarButtonItemLink BarItemName="circle_mask_roi" />
+                                                        <dxb:BarButtonItemLink BarItemName="ellipse_mask_roi" />
+                                                        <dxb:BarButtonItemLink BarItemName="line_mask_roi" />
+                                                        <dxb:BarButtonItemLink BarItemName="polygon_mask_roi" />
+                                                        <dxb:BarButtonItemLink BarItemName="freedraw_mask_roi" />
+                                                    </dxb:Bar.ItemLinks>
+                                                </dxb:Bar>
+                                            </dxb:BarManager.Bars>
+                                        </dxb:BarManager>
+
+                                        <Grid Grid.Column="1">
+                                            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                                                <ItemsControl ItemsSource="{Binding SelectedTool.MaskRoiItems}">
+                                                    <ItemsControl.ItemTemplate>
+                                                        <DataTemplate>
+                                                            <Grid Margin="0,0,0,6">
+                                                                <Grid.ColumnDefinitions>
+                                                                    <ColumnDefinition Width="*"/>
+                                                                    <ColumnDefinition Width="70"/>
+                                                                    <ColumnDefinition Width="70"/>
+                                                                </Grid.ColumnDefinitions>
+
+                                                                <Button Grid.Column="0"
+                                            Content="{Binding DisplayName}"
+                                            Tag="{Binding}"
+                                            Click="MaskRoiItem_Click"
+                                            BorderBrush="#8FB3E8"
+                                            BorderThickness="1"
+                                            Padding="8"
+                                            HorizontalContentAlignment="Left"
+                                            VerticalContentAlignment="Center">
+                                                                    <Button.Style>
+                                                                        <Style TargetType="Button">
+                                                                            <Setter Property="Background" Value="#DDEBFF"/>
+                                                                            <Setter Property="Foreground" Value="Black"/>
+                                                                            <Setter Property="FontWeight" Value="Normal"/>
+                                                                            <Style.Triggers>
+                                                                                <DataTrigger Binding="{Binding IsSelected}" Value="True">
+                                                                                    <Setter Property="Background" Value="#FFD966"/>
+                                                                                    <Setter Property="Foreground" Value="Black"/>
+                                                                                    <Setter Property="FontWeight" Value="Bold"/>
+                                                                                </DataTrigger>
+                                                                            </Style.Triggers>
+                                                                        </Style>
+                                                                    </Button.Style>
+                                                                </Button>
+
+                                                                <dx:SimpleButton Grid.Column="1"
+                                                     Content="Edit"
+                                                     Tag="{Binding}"
+                                                     Click="EditRoi_Click"
+                                                     Margin="4,0,0,0"
+                                                     Glyph="{dx:DXImage Images/Edit/Edit_16x16.png}"/>
+
+                                                                <dx:SimpleButton Grid.Column="2"
+                                                     Content="Delete"
+                                                     Tag="{Binding}"
+                                                     Click="DeleteRoi_Click"
+                                                     Margin="4,0,0,0"
+                                                     Background="#DC2626"
+                                                     Foreground="White"
+                                                     Glyph="{dx:DXImage Images/Actions/Delete_16x16.png}"/>
+                                                            </Grid>
+                                                        </DataTemplate>
+                                                    </ItemsControl.ItemTemplate>
+                                                </ItemsControl>
+                                            </ScrollViewer>
+                                        </Grid>
+                                    </Grid>
+
+                                    <dx:SimpleButton Grid.Row="1"
+                         Click="SelectMaskRoi_Click"
+                         Glyph="{dx:DXImage Images/RichEdit/TableProperties_32x32.png}">
+                                        <dx:SimpleButton.Content>
+                                            <TextBlock Text="UPDATE ROI" />
+                                        </dx:SimpleButton.Content>
+                                    </dx:SimpleButton>
+
+                                    <dx:SimpleButton Grid.Row="2"
+                         Click="AddMaskRoi_Click"
+                         Glyph="{dx:DXImage Images/Conditional Formatting/GreenYellow_32x32.png}">
+                                        <dx:SimpleButton.Content>
+                                            <TextBlock Text="ADD ROI" />
+                                        </dx:SimpleButton.Content>
+                                    </dx:SimpleButton>
+                                </Grid>
+                            </dxdo:LayoutPanel>
+                        </dxdo:TabbedGroup>
+                    </dxdo:LayoutGroup>
+                </dxdo:LayoutGroup>
+                <!-- BOTTOM -->
+            </dxdo:LayoutGroup>
+        </dxdo:DockLayoutManager>
+    </Grid>
+</dx:ThemedWindow>

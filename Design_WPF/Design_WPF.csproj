@@ -1,0 +1,348 @@
+<Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">x86</Platform>
+    <ProductVersion>8.0.30703</ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{144670CB-6396-488C-A76D-2E03A3B69E78}</ProjectGuid>
+    <OutputType>WinExe</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>Design_WPF</RootNamespace>
+    <AssemblyName>Design_WPF</AssemblyName>
+    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <ProjectTypeGuids>{60dc8134-eba5-43b8-bcc9-bb4bc16c2548};{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}</ProjectTypeGuids>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <PlatformTarget>x64</PlatformTarget>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="CustomMarshalers" />
+    <Reference Include="DevExpress.Charts.v22.2.Core, Version=22.2.4.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>C:\Program Files\DevExpress 22.2\Components\Bin\Framework\DevExpress.Charts.v22.2.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="DevExpress.Mvvm.v22.2" />
+    <Reference Include="DevExpress.Data.Desktop.v22.2" />
+    <Reference Include="DevExpress.Data.v22.2" />
+    <Reference Include="DevExpress.Printing.v22.2.Core" />
+    <Reference Include="DevExpress.Xpf.Charts.v22.2, Version=22.2.4.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>C:\Program Files\DevExpress 22.2\Components\Bin\Framework\DevExpress.Xpf.Charts.v22.2.dll</HintPath>
+    </Reference>
+    <Reference Include="DevExpress.Xpf.Controls.v22.2, Version=22.2.4.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>C:\Program Files\DevExpress 22.2\Components\Bin\Framework\DevExpress.Xpf.Controls.v22.2.dll</HintPath>
+    </Reference>
+    <Reference Include="DevExpress.Xpf.Core.v22.2" />
+    <Reference Include="DevExpress.Xpf.Core.v22.2.Extensions, Version=22.2.4.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>C:\Program Files\DevExpress 22.2\Components\Bin\Framework\DevExpress.Xpf.Core.v22.2.Extensions.dll</HintPath>
+    </Reference>
+    <Reference Include="DevExpress.Xpf.Diagram.v22.2, Version=22.2.4.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>C:\Program Files\DevExpress 22.2\Components\Bin\Framework\DevExpress.Xpf.Diagram.v22.2.dll</HintPath>
+    </Reference>
+    <Reference Include="DevExpress.Xpf.Docking.v22.2, Version=22.2.4.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>C:\Program Files\DevExpress 22.2\Components\Bin\Framework\DevExpress.Xpf.Docking.v22.2.dll</HintPath>
+    </Reference>
+    <Reference Include="DevExpress.Xpf.Grid.v22.2, Version=22.2.4.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>C:\Program Files\DevExpress 22.2\Components\Bin\Framework\DevExpress.Xpf.Grid.v22.2.dll</HintPath>
+    </Reference>
+    <Reference Include="DevExpress.Xpf.Grid.v22.2.Core, Version=22.2.4.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>C:\Program Files\DevExpress 22.2\Components\Bin\Framework\DevExpress.Xpf.Grid.v22.2.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="DevExpress.Xpf.PropertyGrid.v22.2, Version=22.2.4.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>C:\Program Files\DevExpress 22.2\Components\Bin\Framework\DevExpress.Xpf.PropertyGrid.v22.2.dll</HintPath>
+    </Reference>
+    <Reference Include="DevExpress.Xpf.Ribbon.v22.2, Version=22.2.4.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>C:\Program Files\DevExpress 22.2\Components\Bin\Framework\DevExpress.Xpf.Ribbon.v22.2.dll</HintPath>
+    </Reference>
+    <Reference Include="DevExpress.Xpf.Themes.Office2019Colorful.v22.2" />
+    <Reference Include="DevExpress.Drawing.v22.2" />
+    <Reference Include="DevExpress.Xpf.Themes.Win11Dark.v22.2, Version=22.2.4.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>C:\Program Files\DevExpress 22.2\Components\Bin\Framework\DevExpress.Xpf.Themes.Win11Dark.v22.2.dll</HintPath>
+    </Reference>
+    <Reference Include="DevExpress.Xpf.Themes.Win11Light.v22.2, Version=22.2.4.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>C:\Program Files\DevExpress 22.2\Components\Bin\Framework\DevExpress.Xpf.Themes.Win11Light.v22.2.dll</HintPath>
+    </Reference>
+    <Reference Include="DevExpress.XtraCharts.v22.2.Wizard, Version=22.2.4.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>C:\Program Files\DevExpress 22.2\Components\Bin\Framework\DevExpress.XtraCharts.v22.2.Wizard.dll</HintPath>
+    </Reference>
+    <Reference Include="DevExpress.XtraGrid.v22.2, Version=22.2.4.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>C:\Program Files\DevExpress 22.2\Components\Bin\Framework\DevExpress.XtraGrid.v22.2.dll</HintPath>
+    </Reference>
+    <Reference Include="halcondotnet">
+      <HintPath>C:\Program Files\MVTec\HALCON-18.11-Progress\bin\dotnet35\halcondotnet.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.WindowsAPICodePack, Version=1.1.5.0, Culture=neutral, PublicKeyToken=8985beaab7ea3f04, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft-WindowsAPICodePack-Core.1.1.5\lib\net472\Microsoft.WindowsAPICodePack.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.WindowsAPICodePack.Shell, Version=1.1.5.0, Culture=neutral, PublicKeyToken=8985beaab7ea3f04, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft-WindowsAPICodePack-Shell.1.1.5\lib\net472\Microsoft.WindowsAPICodePack.Shell.dll</HintPath>
+    </Reference>
+    <Reference Include="Newtonsoft.Json, Version=13.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <HintPath>..\packages\Newtonsoft.Json.13.0.4\lib\net45\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.Xaml">
+      <RequiredTargetFramework>4.0</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="WindowsBase" />
+    <Reference Include="PresentationCore" />
+    <Reference Include="PresentationFramework" />
+    <Reference Include="WindowsFormsIntegration" />
+  </ItemGroup>
+  <ItemGroup>
+    <ApplicationDefinition Include="App.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </ApplicationDefinition>
+    <Compile Include="Database\Tool_data\Blob\BlobToolConfig.cs" />
+    <Compile Include="Database\Tool_data\Blob\BlobToolSpec.cs" />
+    <Compile Include="Database\Tool_data\Blob\BlobParameterPanelViewModel.cs" />
+    <Compile Include="Database\Tool_data\FindCircleToolConfig.cs" />
+    <Compile Include="Database\Tool_data\Roi_Data\RoiCategory.cs" />
+    <Compile Include="Database\Tool_data\Roi_Data\RoiController.cs" />
+    <Compile Include="Database\Tool_data\Roi_Data\RoiData.cs" />
+    <Compile Include="Database\Tool_data\Roi_Data\RoiExtraProperty.cs" />
+    <Compile Include="Database\Tool_data\Roi_Data\RoiMaskMode.cs" />
+    <Compile Include="Database\Tool_data\Roi_Data\RoiPolarity.cs" />
+    <Compile Include="Database\Tool_data\Roi_Data\RoiShape.cs" />
+    <Compile Include="Database\Tool_data\Roi_Data\RoiType.cs" />
+    <Compile Include="Database\Tool_data\Shape_model\ShapeModelParameterPanelViewModel.cs" />
+    <Compile Include="Database\Tool_data\Shape_model\ShapeModelToolConfig.cs" />
+    <Compile Include="Database\Tool_data\Shape_model\ShapeModelToolTrain.cs" />
+    <Compile Include="Database\Tool_data\ToolConfigBase.cs" />
+    <Compile Include="Database\Tool_data\ToolSpecBase.cs" />
+    <Compile Include="Database\Tool_data\ToolTrainBase.cs" />
+    <Compile Include="Database\Tool_data\ToolType.cs" />
+    <Compile Include="Service\Camera\CameraItem.cs" />
+    <Compile Include="Service\Camera\CameraRuntimeStore.cs" />
+    <Compile Include="Service\Camera\CameraStorageData.cs" />
+    <Compile Include="Service\Camera\CameraStorageService.cs" />
+    <Compile Include="Database\Data_config\manager_path\Manager_path.cs" />
+    <Compile Include="Database\Data_config\model\Model.cs" />
+    <Compile Include="Database\Data_config\model\ModelFileData.cs" />
+    <Compile Include="Database\Data_config\model\ModelRuntimeStore.cs" />
+    <Compile Include="Database\Data_config\model\ModelStorageService.cs" />
+    <Compile Include="Service\Log_vision\LogSettingConfig.cs" />
+    <Compile Include="Service\Log_vision\LogSettingRuntimeStore.cs" />
+    <Compile Include="Service\Log_vision\LogSettingStorageService.cs" />
+    <Compile Include="View\MainViewModel\CameraNode.cs" />
+    <Compile Include="View\MainViewModel\MainViewModel.cs" />
+    <Compile Include="View\MainViewModel\ToolVision.cs" />
+    <Compile Include="View\MainViewModel\TurnSnap.cs" />
+    <Compile Include="View\UI\Form_Camera.xaml.cs">
+      <DependentUpon>Form_Camera.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\UI\Form_home.xaml.cs">
+      <DependentUpon>Form_home.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\UI\Form_model.xaml.cs">
+      <DependentUpon>Form_model.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\UI\Form_setting.xaml.cs">
+      <DependentUpon>Form_setting.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\UI_paramester\ui_camera\CameraDockItem.cs" />
+    <Compile Include="View\UI_paramester\ui_camera\CameraDockView.xaml.cs">
+      <DependentUpon>CameraDockView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\UI_paramester\ui_camera\CameraLayoutSettings.cs" />
+    <Compile Include="View\UI_paramester\ui_camera\CameraSettingsWindow.xaml.cs">
+      <DependentUpon>CameraSettingsWindow.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\UI_paramester\ui_camera\Camera_dock_Live.xaml.cs">
+      <DependentUpon>Camera_dock_Live.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\UI_paramester\ui_camera\Camera_paramester_Ui.xaml.cs">
+      <DependentUpon>Camera_paramester_Ui.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\UI_paramester\ui_camera\Camera_Select_UI.xaml.cs">
+      <DependentUpon>Camera_Select_UI.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\UI_paramester\ui_camera\Creat_camera_dock.cs" />
+    <Compile Include="View\UI_paramester\ui_home\Header_ui.xaml.cs">
+      <DependentUpon>Header_ui.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\UI_paramester\ui_home\list_model_ui.xaml.cs">
+      <DependentUpon>list_model_ui.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\UI_paramester\ui_home\Log_ui.xaml.cs">
+      <DependentUpon>Log_ui.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\UI_paramester\ui_setting\Blob\Blob_para.xaml.cs">
+      <DependentUpon>Blob_para.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\UI_paramester\ui_setting\ROI\RoiPropertyEditor.xaml.cs">
+      <DependentUpon>RoiPropertyEditor.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\UI_paramester\ui_setting\Shape_model\Shape_model_para.xaml.cs">
+      <DependentUpon>Shape_model_para.xaml</DependentUpon>
+    </Compile>
+    <Page Include="MainWindow.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Compile Include="App.xaml.cs">
+      <DependentUpon>App.xaml</DependentUpon>
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="MainWindow.xaml.cs">
+      <DependentUpon>MainWindow.xaml</DependentUpon>
+      <SubType>Code</SubType>
+    </Compile>
+    <Page Include="View\UI\Form_Camera.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\UI\Form_home.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\UI\Form_model.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\UI\Form_setting.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\UI_paramester\ui_camera\CameraDockView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\UI_paramester\ui_camera\CameraSettingsWindow.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="View\UI_paramester\ui_camera\Camera_dock_Live.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\UI_paramester\ui_camera\Camera_paramester_Ui.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\UI_paramester\ui_camera\Camera_Select_UI.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\UI_paramester\ui_home\Header_ui.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\UI_paramester\ui_home\list_model_ui.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\UI_paramester\ui_home\Log_ui.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\UI_paramester\ui_setting\Blob\Blob_para.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\UI_paramester\ui_setting\ROI\RoiPropertyEditor.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="View\UI_paramester\ui_setting\Shape_model\Shape_model_para.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Properties\AssemblyInfo.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+    <Compile Include="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    </Compile>
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <None Include="App.config" />
+    <None Include="packages.config" />
+    <None Include="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+    <AppDesigner Include="Properties\" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Service\sources\Logo.png" />
+    <Resource Include="Service\sources\admin-icon-vector.jpg" />
+    <Resource Include="Service\sources\images.png" />
+    <Resource Include="Service\sources\LOGO_AMA.ico" />
+    <Resource Include="Service\sources\LOGO_AMA.jpg" />
+    <Resource Include="Service\sources\Logo_ama.png" />
+    <Content Include="Service\sources\Logo_ama.svg" />
+    <Resource Include="Service\sources\LOGO_AMA1.jpg" />
+    <Resource Include="Service\sources\Logo_Synopex.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <COMReference Include="ActUtlType64Lib">
+      <Guid>{719A5FAB-EB1C-4B52-98BC-F8C9F6912D04}</Guid>
+      <VersionMajor>5</VersionMajor>
+      <VersionMinor>0</VersionMinor>
+      <Lcid>0</Lcid>
+      <WrapperTool>tlbimp</WrapperTool>
+      <Isolated>False</Isolated>
+      <EmbedInteropTypes>True</EmbedInteropTypes>
+    </COMReference>
+  </ItemGroup>
+  <ItemGroup />
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it.
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>
